@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Regex to Automata Converter</title>
+        <link rel="stylesheet" href="styles.css">
+    </head>
+    <body>
+        <div class="container">
+            <header>
+                <h1>Regular Expression to Automata Converter</h1>
+            </header>
+
+            <section class="input-section">
+                <div class="input-group">
+                    <label for="regex-input">Enter Regular Expression:</label>
+                    <input type="text" id="regex-input" placeholder="e.g., (a|b)*abb" autocomplete="off">
+                    <button id="convert-btn">Convert</button>
+                </div>
+                <div class="help-section">
+                    <h3>Supported Operators:</h3>
+                    <ul>
+                        <li><code>a</code>, <code>b</code>, ... - alphabet</li>
+                        <li><code>|</code> - OR</li>
+                        <li><code>*</code> - Zero or more</li>
+                        <li><code>+</code> - One or more</li>
+                        <li><code>?</code> - Zero or one</li>
+                        <li><code>()</code> - Grouping</li>
+                        <li><code>ε</code> - empty string</li>
+                    </ul>
+                    <p><strong>Examples:</strong> <code>(a|b)*abb</code>, <code>a(a|b)*</code>, <code>(ab)+</code>, <code>a?b*c</code></p>
+                </div>
+            </section>
+
+            <div id="error-message" class="error-message hidden"></div>
+
+            <section class="examples-section hidden" id="examples-section">
+                <h2>Example Strings in the Language</h2>
+                <div class="examples-list" id="examples-list"></div>
+            </section>
+
+            <section class="diagrams-section hidden" id="diagrams-section">
+                <div class="diagram-container">
+                    <h2>NFA (Non-deterministic Finite Automaton)</h2>
+                    <div class="diagram-info" id="nfa-info"></div>
+                    <div class="diagram" id="nfa-diagram"></div>
+                </div>
+
+                <div class="diagram-container">
+                    <h2>Minimal DFA (Deterministic Finite Automaton)</h2>
+                    <div class="diagram-info" id="dfa-info"></div>
+                    <div class="diagram" id="dfa-diagram"></div>
+                </div>
+            </section>
+
+            <section class="transition-tables hidden" id="transition-tables">
+                <div class="table-container">
+                    <h2>NFA Transition Table</h2>
+                    <div id="nfa-table"></div>
+                </div>
+                <div class="table-container">
+                    <h2>DFA Transition Table</h2>
+                    <div id="dfa-table"></div>
+                </div>
+            </section>
+        </div>
+
+        <script src="parser.js"></script>
+        <script src="automata.js"></script>
+        <script src="visualizer.js"></script>
+        <script src="app.js"></script>
+    </body>
+</html>
