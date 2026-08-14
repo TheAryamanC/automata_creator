@@ -2,4 +2,4 @@
 
 A tool that converts regular expressions into NFAs (Non-deterministic Finite Automaton) and DFAs (Deterministic Finite Automaton).
 
-Found at: https://thearyamanc.github.io/automata_creator/
+Found at: https://thearyamanc.github.io/Automata-Displayer/
